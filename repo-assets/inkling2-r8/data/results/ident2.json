@@ -1,0 +1,373 @@
+{
+ "tag": "ident2",
+ "ts": "2026-12-16 00:41:22 CST",
+ "single": {
+  "agent": {
+   "net_tok_s": 131.0,
+   "dec_tok_s": 144.5,
+   "tokens": 1329,
+   "drafts": 360.0,
+   "acc_rate": 0.386,
+   "AL": 3.703,
+   "per_pos": [
+    0.778,
+    0.578,
+    0.444,
+    0.311,
+    0.233,
+    0.2,
+    0.158
+   ],
+   "texts": [
+    "The user asks: \"You are an agent with tools search(query) and calc(expr). Plan step by step how to find the population of the 3 largest cities in Japan and their total, then output the tool calls as a JSON list.\"\n\nNeed output tool calls as JSON list. We need plan step by step how to find population of 3 largest cities in Japan and total, then output the tool calls as a JSON list.\n\nWe need decide what exactly to output. They likely want a JSON list of tool calls, e.g. [{\"tool\":\"search\",\"query\":\"...\"}, ...]. We have tools search and calc. Need plan step by step. We can use search to find populations. Need know 3 largest cities in Japan. Likely Tokyo, Yokohama, Osaka? But \"cities\" in Japan: largest municipalities by population. Tokyo (23 wards?) Actually Japan's largest cities: Tokyo (city proper?) population ~13.9 million? Yokohama ~3.7 million, Osaka ~2.7 million, Nagoya ~2.3 million, etc. But if considering metropolitan areas, Tokyo ~37\n<<C>>\n",
+    "The user asks: \"find all .log files over 100MB under /var and compress them\". Need explain plan then exact commands. Need be careful: shell agent, likely Linux. Need mention permissions, dry-run, avoid deleting, use find with -size +100M, -name '*.log', -print, compress with gzip/bzip2/xz. Need exact commands. Need maybe include safety: first list, then compress. Need note that compressing in place may replace .log with .log.gz and remove original; if want keep original use -k. Need mention /var may require root; use sudo if needed. Need exact commands maybe:\n\n# 1) preview\nfind /var -type f -name '*.log' -size +100M -print -exec ls -lh {} \\;\n\n# 2) compress (keep originals)\nfind /var -type f -name '*.log' -size +100M -print0 | xargs -0 -r gzip -k\n\nor without keeping originals:\nfind ... -exec gzip {} \\;\n\nNeed explain plan: locate files, verify size/permissions, compress with gzip, keep origin\n<<C>>\n",
+    "The user asks to act as travel-booking agent. Given: user wants Paris->Rome on Jan 5, budget 200 EUR, window seat. Produce JSON action plan with fields step, tool, args.\n\nNeed produce JSON action plan. Need consider tools? We have no actual booking tools in prompt. We can produce plan with tool names like search_flights, search_trains, compare_fares, book_ticket, etc. Need be careful: budget 200 EUR Paris->Rome on Jan 5. Likely train is cheaper than flight; window seat suggests flight. Need produce action plan, not actual booking. Need include steps: clarify date year? Jan 5 ambiguous; budget 200 EUR; window seat. Since user gave constraints, produce plan. Need maybe mention assumptions. But final should be JSON action plan with fields step, tool, args. Could include only JSON. Need ensure valid JSON. Need include fields exactly step, tool, args. args can be object. Need maybe include steps:\n1. Validate constraints and assumptions: tool: clarify_requirements, args: {route:\"Paris->Rome\", date:\"Jan 5\", budget_eur:200, seat:\n<<C>>\n",
+    "Let me explore the environment first.\n<<C>>\n",
+    "The user asks: \"You are a research agent with web_search and fetch_url tools. Plan how to compare the battery life of three 2025 laptops, then emit the first three tool calls as JSON.\"\n\nWe need answer with first three tool calls as JSON. Need plan how to compare battery life of three 2025 laptops. We need likely choose three 2025 laptops. Need emit first three tool calls as JSON. We have web_search and fetch_url tools. Need decide exact JSON format. They say \"emit the first three tool calls as JSON.\" Likely want a JSON array of three tool calls, each with name and arguments. Need plan how to compare battery life. We can include reasoning? They specifically ask plan then emit first three tool calls as JSON. We can provide concise plan and JSON. Need ensure tool calls are valid for available tools. We don't have actual tool execution in this environment? We have functions. But user asks to emit first three tool calls as JSON, not necessarily execute. We should not call web_search ourselves? Actually we are in a text interface; we can output JSON. Need maybe use web_search to find battery life specs for three\n<<C>>\n",
+    "The user asks: \"You are a data agent with sql(query) and plot(spec) tools. Plan how to find the top 5 customers by revenue last quarter and chart it; output the tool calls as JSON.\"\n\nWe need output tool calls as JSON. Need infer schema? We have no actual database schema. Need plan how to find top 5 customers by revenue last quarter and chart it. We should output JSON with tool calls. Need be careful: We are a data agent with sql(query) and plot(spec) tools. We need produce plan as JSON. Likely expected to call sql to inspect schema/tables, then query revenue, then plot. Since no schema provided, we can include a discovery query and a final query. But user specifically asks \"Plan how to find the top 5 customers by revenue last quarter and chart it; output the tool calls as JSON.\" So output JSON containing tool calls. Need decide exact format.\n\nWe need not actually execute tools (no tools available in this environment? Actually we have no sql/plot tools in prompt; we are to output tool calls as JSON). So final should be JSON only, maybe with a sequence of tool calls. Need include queries. Need\n<<C>>\n"
+   ]
+  },
+  "code": {
+   "net_tok_s": 154.6,
+   "dec_tok_s": 167.6,
+   "tokens": 1536,
+   "drafts": 355.0,
+   "acc_rate": 0.482,
+   "AL": 4.377,
+   "per_pos": [
+    0.825,
+    0.696,
+    0.546,
+    0.451,
+    0.344,
+    0.279,
+    0.237
+   ],
+   "texts": [
+    "The user wants a Python function that merges overlapping intervals, with a docstring and 3 tests. This is a classic algorithm problem. Let me write a clean solution.\n\nThe standard approach:\n1. Sort intervals by start time\n2. Iterate through, merging if current interval overlaps with the last merged interval\n\nLet me write the function:\n\n```python\ndef merge_intervals(intervals):\n    \"\"\"\n    Merge all overlapping intervals.\n\n    Args:\n        intervals: A list of [start, end] intervals.\n\n    Returns:\n        A list of merged, non-overlapping intervals sorted by start.\n    \"\"\"\n    if not intervals:\n        return []\n    \n    intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [list(intervals[0])]\n    \n    for start, end in intervals[1:]:\n        last_start, last_end = merged[-1]\n        if start <= last_end:\n            # Overlapping or touching: extend the last interval\n            merged[-1][1] = max(\n<<C>>\n",
+    "The user wants an LRU cache class in Python without functools, with get and put in O(1).\n\nStandard approach: use an OrderedDict? But \"without functools\" \u2014 OrderedDict is from collections, not functools. However, implementing with OrderedDict is a common answer, but the question likely wants a manual implementation using a doubly linked list + hash map. Let me provide a manual implementation to be thorough, and maybe mention OrderedDict as an alternative.\n\nManual implementation:\n- Hash map: key -> node\n- Doubly linked list: head (most recently used), tail (least recently used)\n- get(key): if key in map, move node to head, return value. Else return None (or raise KeyError).\n- put(key, value): if key exists, update value and move to head. Else create node, insert at head, evict tail if over capacity.\n\nO(1) operations.\n\nLet me write clean code:\n\n```python\nclass _Node:\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n    def __init__(self, key\n<<C>>\n",
+    "The user wants a C function that reverses a singly linked list in place, plus an explanation of its complexity. This is a classic data structures problem. Let me write a clean, correct implementation.\n\nThe standard iterative approach:\n```c\nstruct Node {\n    int data;\n    struct Node *next;\n};\n\nstruct Node *reverse(struct Node *head) {\n    struct Node *prev = NULL;\n    struct Node *curr = head;\n    while (curr != NULL) {\n        struct Node *next = curr->next;\n        curr->next = prev;\n        prev = curr;\n        curr = next;\n    }\n    return prev;\n}\n```\n\nI should also mention the recursive approach perhaps, and explain complexity:\n- Time: O(n) \u2014 single pass through the list\n- Space: O(1) iterative \u2014 only a few pointers; recursive is O(n) stack space\n\nLet me also consider edge cases: empty list (head == NULL) returns NULL, single node returns that node. The iterative version handles these naturally.\n\nI could also show a recursive version for completeness. Let\n<<C>>\n",
+    "The user wants a JavaScript debounce function with leading and trailing options, plus a usage example. Need provide code. Need think through implementation carefully.\n\nDebounce: delays invoking function until after wait period since last call. Options: leading (invoke immediately on first call), trailing (invoke after wait if calls stop). Common implementation:\n\nfunction debounce(fn, wait = 0, options = {}) {\n  let timeout = null;\n  let lastArgs, lastThis;\n  const { leading = false, trailing = true } = options;\n\n  function later() {\n    timeout = null;\n    if (trailing && lastArgs) {\n      const args = lastArgs; const ctx = lastThis; lastArgs = lastThis = null;\n      fn.apply(ctx, args);\n    }\n  }\n\n  return function debounced(...args) {\n    const ctx = this;\n    const callNow = leading && !timeout;\n    lastArgs = args; lastThis = ctx;\n    clearTimeout(timeout);\n    timeout = setTimeout(later, wait);\n    if (callNow) {\n<<C>>\n",
+    "The user wants a SQL query that returns each department's highest-paid employee, handling ties, with an explanation.\n\nNeed produce final answer with SQL and explanation. Need think through correct SQL.\n\nWe need craft robust query. Assume schema: employees(employee_id, name, department_id, salary), departments maybe. Need return each department's highest-paid employee, handling ties (multiple employees same max salary in a department). Options:\n- Window function: SELECT department_id, employee_id, name, salary FROM employees e WHERE salary = MAX(salary) OVER (PARTITION BY department_id). This returns all tied employees. Simple, standard SQL.\n- Or RANK/DENSE_RANK: SELECT ... WHERE rnk = 1 FROM (SELECT ..., RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) rnk FROM employees) t. RANK handles ties by returning all rank 1. DENSE_RANK also. ROW_NUMBER would pick one only, not handle ties.\n- Correlated subquery: WHERE salary = (SELECT MAX(salary) FROM employees e2 WHERE e2.department_id = e.department_id). Also returns ties\n<<C>>\n",
+    "The user wants a Rust function that parses a CSV line respecting quoted fields, with unit tests. This is a classic programming task. Let me think about the correct CSV parsing rules:\n\nCSV parsing rules (RFC 4180):\n- Fields can be quoted with double quotes\n- Quoted fields can contain commas, newlines, and quotes\n- Quotes inside quoted fields are escaped by doubling them (\"\")\n- A quoted field must be exactly the field (no leading/trailing spaces before/after quote in strict RFC 4180, though many parsers are lenient)\n- Unquoted fields can't contain commas (or newlines)\n\nFor a single line parser (not multi-line), we need to handle:\n- Quoted fields with embedded commas\n- Escaped quotes (\"\")\n- Unquoted fields\n- Empty fields\n- Possibly trailing newline handling\n\nLet me write a robust parser:\n\n```rust\n/// Parse a single CSV line into a vector of fields.\n///\n/// Rules:\n/// - Fields may be wrapped in double quotes.\n/// - Inside quoted fields, `\"\"` is\n<<C>>\n"
+   ]
+  },
+  "prose": {
+   "net_tok_s": 108.1,
+   "dec_tok_s": 115.3,
+   "tokens": 1536,
+   "drafts": 523.0,
+   "acc_rate": 0.278,
+   "AL": 2.946,
+   "per_pos": [
+    0.727,
+    0.491,
+    0.283,
+    0.191,
+    0.115,
+    0.078,
+    0.061
+   ],
+   "texts": [
+    "The user wants a short story about a lighthouse keeper who finds a message in a bottle. This is a creative writing request. I should write something evocative, with good atmosphere, emotional resonance, and a satisfying arc. Let me think about what makes this story work.\n\nKey elements:\n- Lighthouse keeper (isolated, solitary, guardian of light)\n- Message in a bottle (mystery, connection across distance/time)\n\nGood story potential: The message could be from someone lost, someone searching, someone who knew the keeper, or a mystery. The lighthouse keeper is isolated \u2014 a message in a bottle could break that isolation, or reveal something about the keeper's own past.\n\nLet me craft something with emotional depth. Ideas:\n1. The message is from the keeper's estranged family/lover \u2014 but that's a bit predictable.\n2. The message is from someone who died at sea, and the keeper must decide whether to answer.\n3. The message is from the keeper's past self \u2014 too supernatural maybe.\n4. The message is from a stranger who is searching for someone, and the\n<<C>>\n",
+    "The user wants a vivid, poetic description of a thunderstorm over the ocean. This is a creative writing task. I should produce evocative, sensory language: sound, light, texture, movement, mood. No need for tools beyond thinking. Need final answer only. Ensure no policy issues. Let's craft a rich passage, maybe 2-4 paragraphs, poetic but readable. Include imagery: bruised sky, anvil clouds, lightning like stitches/veins, rain as silver needles, thunder as drum/organ, sea swells, foam, gulls, smell of ozone, horizon. Avoid overclaiming. Make it vivid. Could offer a single lyrical piece. Need answer directly.\n\nLet's compose with strong rhythm. Maybe title optional. Keep moderate length. Ensure poetic language but not purple to the point of clich\u00e9; still vivid. Use varied sentence lengths. Mention ocean specifics: horizon, spray, swell, barometric pressure, bioluminescence maybe. Avoid factual errors: thunderstorm over ocean can have lightning, rain shafts, gust fronts, sea spray. Good.\n<<C>>\n",
+    "The user wants a reflective essay paragraph on why people love autumn. This is a creative writing task. I should write a thoughtful, evocative paragraph. No need for tools beyond thinking. Need produce final only. Ensure paragraph is reflective, not just list. Mention sensory details, mood, change, memory, transition, nostalgia, harvest, light, leaves, coziness, reflection. Keep one paragraph. Avoid overclaiming universal. Could say \"perhaps\". Need answer directly.\n\nNeed be careful: user asked \"Write a reflective essay paragraph\". So final should be one paragraph, maybe 150-220 words. Let's craft polished prose.\n\nNeed no citations. Ensure it's a paragraph, not bullets. Include why people love autumn: beauty of change, emotional resonance, liminality, harvest, coziness, reflection, nostalgia, renewal. Reflective tone.\n\nLet's draft:\n\n\"Autumn is beloved because it turns the ordinary into a mirror...\" Good.\n\nNeed maybe mention \"people\" broadly. Let's produce one cohesive paragraph.\n<<C>>\nAutumn is beloved because it turns the ordinary into a mirror:",
+    "The user wants a letter from a grandmother to her grandson leaving for college. This is a creative writing task. I should write a warm, personal letter that captures the voice of a grandmother\u2014perhaps with some nostalgia, practical advice, love, and encouragement. No need for tools beyond thinking. I should produce a polished letter.\n\nConsiderations:\n- Tone: warm, loving, slightly nostalgic, maybe a bit wry/practical.\n- Content: advice about college, homesickness, friendships, money, independence, faith/values, memories, what to carry with him.\n- Format: letter format with salutation, body, closing.\n- Avoid overly clich\u00e9d or generic? Can still be heartfelt. Make it specific but not too invented-heavy. Use placeholders? Better to write fully with generic but vivid details. Could include a few concrete memories (kitchen, garden, recipes) without claiming real facts. Since it's fictional, that's fine.\n- Length: moderate\u2014maybe 500-800 words. A letter should feel complete but not bloated.\n\nLet's draft.\n\nSalutation: \"\n<<C>>\n",
+    "The user wants a vivid sensory description of a bustling night market in Taipei. Need include all five senses: sight, sound, smell, taste, touch. Need be accurate and evocative. No need for external facts beyond general knowledge. Need craft final only. Ensure not overclaim specific market unless generic. Mention Taipei night markets like Shilin/Raohe maybe. Describe atmosphere: neon, crowds, food stalls, steam, sounds of vendors, sizzling, laughter, hawkers, bargaining, music, buses. Smells: grilled meat, scallions, chili oil, fried dough, incense? Taste: spicy beef noodle soup, oyster omelet, stinky tofu, bubble tea, mango sticky rice, fried chicken. Touch: heat, humidity, crowd pressure, sticky pavement, grease, breeze, awnings. Need all five senses explicitly. Could structure by senses or immersive paragraph. User asks describe; a vivid paragraph or organized sensory tour. Need maybe mention night market in Taipei specifically: neon signs in Chinese/English, Taipei 101\n<<C>>\n",
+    "The user wants the opening scene of a mystery novel set on a snowbound train. This is a creative writing task. I should write an engaging opening scene with atmosphere, tension, and mystery. Let me craft something atmospheric: snowbound train, isolated, a protagonist, hints of a crime or disappearance.\n\nI should write in a literary style, maybe third person limited or first person. Include sensory details: cold, silence, frost, the rumble stopping, announcements, a mysterious passenger, a clue. Keep it as an opening scene, not too long but substantial. Maybe 800-1200 words.\n\nLet me draft:\n\nSetting: a train stuck in a blizzard, maybe a night train. Protagonist: a woman traveling for work, perhaps a journalist or a detective. Mystery hook: someone missing, a note, a body, a strange passenger.\n\nI'll write with strong prose. Include a title maybe. Let's do first person or close third. I'll pick close third person for a classic mystery feel.\n\nScene: The train stops. Announcement. Protagonist notices something off \u2014 a passenger who was there earlier is gone, or a\n<<C>>\n"
+   ]
+  },
+  "math": {
+   "net_tok_s": 192.9,
+   "dec_tok_s": 216.5,
+   "tokens": 1374,
+   "drafts": 255.0,
+   "acc_rate": 0.631,
+   "AL": 5.42,
+   "per_pos": [
+    0.878,
+    0.765,
+    0.702,
+    0.635,
+    0.545,
+    0.486,
+    0.408
+   ],
+   "texts": [
+    "Natalia sold 48 clips in April. In May, she sold half as many: 48/2 = 24 clips.\n\nTotal: 48 + 24 = 72 clips.\n\nLet me show reasoning clearly.\n<<C>>\n**Step 1: Clips sold in April**\n\nNatalia sold 48 clips in April.\n\n**Step 2: Clips sold in May**\n\nShe sold half as many in May:\n$$48 \\div 2 = 24 \\text{ clips}$$\n\n**Step 3: Total clips sold**\n\n$$48 + 24 = 72 \\text{ clips}$$\n\nNatalia sold **72 clips** altogether in April and May.",
+    "The user asks a straightforward physics/math problem: train travels 120 km in 1.5 hours, then 200 km in 2.5 hours. Average speed for whole trip.\n\nAverage speed = total distance / total time.\n\nTotal distance = 120 + 200 = 320 km.\nTotal time = 1.5 + 2.5 = 4 hours.\nAverage speed = 320 / 4 = 80 km/h.\n\nShow steps. Also could note that average of speeds (80 and 80) \u2014 actually first leg speed = 120/1.5 = 80 km/h; second leg = 200/2.5 = 80 km/h. So both legs are 80 km/h, average is 80 km/h. Nice.\n\nI should present steps clearly. Maybe mention the common mistake of averaging speeds (which would give 80 anyway here, but in general wrong). Keep concise but show steps.\n<<C>>\n**Step 1: Find the total distance**\n\nTotal distance = 120 km + 200 km = **320 km**\n\n**Step 2: Find the total time**\n\nTotal time = ",
+    "We need to solve 3x\u00b2 - 12x + 9 = 0.\n\nMethod 1: Factor out common factor first.\n3(x\u00b2 - 4x + 3) = 0\nx\u00b2 - 4x + 3 = 0\n(x - 1)(x - 3) = 0\nx = 1 or x = 3\n\nLet me show all steps clearly. I could also verify by substitution.\n\nCheck x = 1: 3(1) - 12(1) + 9 = 3 - 12 + 9 = 0 \u2713\nCheck x = 3: 3(9) - 12(3) + 9 = 27 - 36 + 9 = 0 \u2713\n\nI should show all steps as requested. Let me present a clean solution with factoring, and maybe mention the quadratic formula as an alternative. Keep it organized with steps.\n<<C>>\n# Solving 3x\u00b2 \u2212 12x + 9 = 0\n\n## Step 1: Factor out the greatest common factor\n\nEvery term is divisible by 3:\n\n$$3(x^2 - 4x",
+    "Weng earns $12 per hour. She babysat for 50 minutes.\n\n50 minutes = 50/60 hours = 5/6 hours\n\nEarnings = $12 \u00d7 5/6 = $60/6 = $10\n\nSo she earned $10.\n\nLet me show the work clearly.\n<<C>>\n# Solution\n\n**Step 1: Convert minutes to hours.**\n\nSince 1 hour = 60 minutes:\n\n$$50 \\text{ minutes} \\div 60 = \\frac{50}{60} \\text{ hours} = \\frac{5}{6} \\text{ hour}$$\n\n**Step 2: Multiply the hours by the hourly rate.**\n\n$$\\$12 \\times \\frac{5}{6} = \\frac{60}{6} = \\$10$$\n\n**Weng earned $10.**",
+    "We have a rectangle with perimeter 46 cm, length = width + 5 cm.\n\nLet width = w, length = w + 5.\n\nPerimeter: 2(length + width) = 46\n2((w+5) + w) = 46\n2(2w + 5) = 46\n4w + 10 = 46\n4w = 36\nw = 9\n\nLength = 14.\n\nArea = 9 \u00d7 14 = 126 cm\u00b2.\n\nCheck: perimeter = 2(9+14) = 2(23) = 46. \u2713\n\nLet me present this clearly with steps.\n<<C>>\n# Setting Up the Problem\n\n**Let the width = w cm**\n\nThen the length = (w + 5) cm, since the length is 5 cm more than the width.\n\n# Using the Perimeter Formula\n\nThe perimeter of a rectangle is:\n\n$$P = 2(\\text{length} + \\text{width})$$\n\nSubstituting the known values:\n\n$$46 = 2[(w + 5) + w]$$\n\n# Solving for the Width\n\n$$46",
+    "We need to find the sum of all integers from 1 to 200 that are divisible by 3 or 5.\n\nUsing inclusion-exclusion principle for sums:\nSum of multiples of 3 from 1 to 200 + Sum of multiples of 5 from 1 to 200 \u2212 Sum of multiples of 15 from 1 to 200.\n\nMultiples of 3 from 1 to 200: 3, 6, ..., 198. Number of terms: floor(200/3) = 66. Sum = 3(1 + 2 + ... + 66) = 3 \u00d7 66\u00d767/2 = 3 \u00d7 2211 = 6633.\n\nLet me compute: 66\u00d767 = 4422, /2 = 2211, \u00d73 = 6633.\n\nMultiples of 5 from 1 to 200: 5, 10, ..., 200. Number of terms: floor(200/5) = 40. Sum = 5(1 + 2 + ... + 40) = 5 \u00d7 40\u00d741/2 = 5 \u00d7 820 = 4100.\n\nMulti\n<<C>>\n"
+   ]
+  },
+  "extraction": {
+   "net_tok_s": 165.6,
+   "dec_tok_s": 181.8,
+   "tokens": 1449,
+   "drafts": 306.0,
+   "acc_rate": 0.542,
+   "AL": 4.791,
+   "per_pos": [
+    0.846,
+    0.739,
+    0.598,
+    0.51,
+    0.422,
+    0.363,
+    0.314
+   ],
+   "texts": [
+    "The user wants extraction of all people, organizations and dates as JSON from a sentence. Need identify people: Dr. Alice Chen, Bob Ortiz. Organizations: MIT, World Bank, Geneva? Geneva is a location, not organization. The phrase \"in Geneva\" is location. Organizations: MIT (Massachusetts Institute of Technology), World Bank. Dates: March 3, 2024; April 18 (no year). Need output JSON. Need be careful: \"all people, organizations and dates\". Could include \"Dr.\" as title? People names likely \"Dr. Alice Chen\" and \"Bob Ortiz\". Dates: \"March 3, 2024\" and \"April 18\" (year unspecified). Organizations: \"MIT\", \"World Bank\". Maybe \"Geneva\" is a place not organization; exclude or include under locations? User specifically people, organizations, dates. We can provide JSON with arrays. Need maybe mention date April 18 lacks year. Ensure valid JSON only? They asked extract as JSON. Final should be JSON only, no extra text. Need decide structure. Could do:\n{\n  \"people\": [\"Dr. Alice\n<<C>>\n",
+    "The user wants me to extract structured data from an invoice text. Let me parse it carefully.\n\nText: 'ACME Corp invoice #4471. 3x Widget @ 12.50 USD, 1x Gadget @ 99.00 USD. Total 136.50 USD. Due 2025-01-15.'\n\nVendor: ACME Corp\nItems:\n- 3x Widget @ 12.50 USD \u2192 name: Widget, qty: 3, price: 12.50\n- 1x Gadget @ 99.00 USD \u2192 name: Gadget, qty: 1, price: 99.00\nTotal: 136.50 USD\nCurrency: USD\nDue date: 2025-01-15\n\nCheck math: 3*12.50 = 37.50; +99.00 = 136.50. Correct.\n\nNeed to return JSON only probably. The user says \"return JSON\". I should output just the JSON object. No markdown fences? Could use fences but safer to return raw JSON. Ensure price as number. Currency \"USD\". due_date \"2025-01-\n<<C>>\n",
+    "The user wants me to list every email address and phone number in the text as JSON arrays. The text is: 'Contact sales@foo.com or +1-555-0100; support is help@foo.org, (555) 010-2233.'\n\nI need to extract:\nEmails: sales@foo.com, help@foo.org\nPhone numbers: +1-555-0100, (555) 010-2233\n\nNeed to output JSON arrays. Likely {\"emails\": [...], \"phones\": [...]} or two arrays. The user says \"as JSON arrays\" plural. Could provide {\"emails\": [...], \"phones\": [...]}. That's valid JSON. Need be careful: phone number +1-555-0100 includes +1; (555) 010-2233. Keep exact strings.\n\nNo need for more tools. Final should just contain JSON. Ensure no extra text? User asked list every email address and phone number as JSON arrays. I can output JSON only.\n\nNeed consider whether phone numbers are PII? They are fictional foo.com. Fine.\n<<C>>\n",
+    "The user wants to convert a sentence into JSON with keys name, age, city, skills. Need extract: Maria Lopez, 34, lives in Austin and knows Python, SQL and Tableau.\nName: Maria Lopez. Age: 34 (number). City: Austin. Skills: Python, SQL, Tableau (array). Need output JSON only likely. Ensure valid JSON. No extra text. Consider whether age should be number or string; key age likely number. Skills array of strings. Final only JSON.\n<<C>>\n{\n  \"name\": \"Maria Lopez\",\n  \"age\": 34,\n  \"city\": \"Austin\",\n  \"skills\": [\"Python\", \"SQL\", \"Tableau\"]\n}",
+    "The user wants extraction from each review: product, rating (1-5), main complaint as JSON. Need parse three reviews.\n\n1) 'Headphones: 2/5, battery dies fast.' Product Headphones, rating 2, complaint battery dies fast.\n2) 'Blender: 4/5, a bit loud.' Product Blender, rating 4, complaint a bit loud.\n3) 'Kettle: 1/5, leaks.' Product Kettle, rating 1, complaint leaks.\n\nNeed output JSON. Could be array of objects. Ensure rating numeric. Main complaint string. No extra text? User asks extract as JSON. Provide only JSON likely. Need be careful with exact complaint maybe \"battery dies fast\", \"a bit loud\", \"leaks\". Product maybe \"Headphones\" etc.\n\nFinal should contain JSON only. No markdown? Could use code fence but JSON only better. Ensure valid JSON.\n<<C>>\n[\n  {\n    \"product\": \"Headphones\",\n    \"rating\": 2,\n    \"main_complaint\": \"battery dies fast\"\n  },\n  {\n    \"",
+    "The user wants me to parse a log line into JSON with fields: timestamp, level, service, message, latency_ms.\n\nLog line: '2025-06-01T12:03:44Z ERROR payments-api timeout calling bank gateway latency=5032ms'\n\nLet me parse:\n- timestamp: 2025-06-01T12:03:44Z\n- level: ERROR\n- service: payments-api\n- message: \"timeout calling bank gateway\" (the part after service, before latency=...)\n- latency_ms: 5032\n\nThe message should be \"timeout calling bank gateway\". The latency=5032ms is extracted as latency_ms.\n\nNeed to return JSON only probably. Ensure valid JSON. latency_ms as number 5032.\n\nNo extra text? User says \"From this log line return JSON\". So final should be just JSON. Could include code fence? Better just raw JSON. Ensure no trailing commas.\n\nNeed be careful: message could include \"latency=5032ms\"? No, latency_ms is separate field, so message excludes it. The remaining text after service is \"timeout calling bank gateway latency=503\n<<C>>\n"
+   ]
+  }
+ },
+ "conc": {
+  "agent@8": {
+   "agg_tok_s": 422.1,
+   "per_stream": 52.8,
+   "drafts": 937.0,
+   "acc_rate": 0.391,
+   "AL": 3.736,
+   "per_pos": [
+    0.789,
+    0.586,
+    0.44,
+    0.319,
+    0.236,
+    0.204,
+    0.163
+   ]
+  },
+  "code@8": {
+   "agg_tok_s": 537.7,
+   "per_stream": 67.2,
+   "drafts": 902.0,
+   "acc_rate": 0.512,
+   "AL": 4.581,
+   "per_pos": [
+    0.84,
+    0.7,
+    0.578,
+    0.496,
+    0.384,
+    0.322,
+    0.263
+   ]
+  },
+  "prose@8": {
+   "agg_tok_s": 431.4,
+   "per_stream": 53.9,
+   "drafts": 1318.0,
+   "acc_rate": 0.301,
+   "AL": 3.108,
+   "per_pos": [
+    0.756,
+    0.533,
+    0.335,
+    0.218,
+    0.124,
+    0.08,
+    0.062
+   ]
+  },
+  "math@8": {
+   "agg_tok_s": 660.4,
+   "per_stream": 82.6,
+   "drafts": 674.0,
+   "acc_rate": 0.627,
+   "AL": 5.386,
+   "per_pos": [
+    0.901,
+    0.792,
+    0.702,
+    0.634,
+    0.534,
+    0.448,
+    0.375
+   ]
+  },
+  "extraction@8": {
+   "agg_tok_s": 593.6,
+   "per_stream": 74.2,
+   "drafts": 815.0,
+   "acc_rate": 0.548,
+   "AL": 4.834,
+   "per_pos": [
+    0.863,
+    0.737,
+    0.613,
+    0.502,
+    0.433,
+    0.368,
+    0.318
+   ]
+  },
+  "agent@16": {
+   "agg_tok_s": 587.5,
+   "per_stream": 36.7,
+   "drafts": 2024.0,
+   "acc_rate": 0.364,
+   "AL": 3.55,
+   "per_pos": [
+    0.754,
+    0.541,
+    0.396,
+    0.292,
+    0.218,
+    0.188,
+    0.161
+   ]
+  },
+  "code@16": {
+   "agg_tok_s": 794.2,
+   "per_stream": 49.6,
+   "drafts": 1838.0,
+   "acc_rate": 0.499,
+   "AL": 4.492,
+   "per_pos": [
+    0.836,
+    0.692,
+    0.558,
+    0.473,
+    0.371,
+    0.311,
+    0.252
+   ]
+  },
+  "prose@16": {
+   "agg_tok_s": 594.6,
+   "per_stream": 37.2,
+   "drafts": 2725.0,
+   "acc_rate": 0.287,
+   "AL": 3.012,
+   "per_pos": [
+    0.74,
+    0.5,
+    0.316,
+    0.204,
+    0.119,
+    0.076,
+    0.057
+   ]
+  },
+  "math@16": {
+   "agg_tok_s": 959.2,
+   "per_stream": 60.0,
+   "drafts": 1315.0,
+   "acc_rate": 0.649,
+   "AL": 5.544,
+   "per_pos": [
+    0.909,
+    0.794,
+    0.723,
+    0.646,
+    0.561,
+    0.492,
+    0.419
+   ]
+  },
+  "extraction@16": {
+   "agg_tok_s": 879.7,
+   "per_stream": 55.0,
+   "drafts": 1654.0,
+   "acc_rate": 0.553,
+   "AL": 4.872,
+   "per_pos": [
+    0.86,
+    0.736,
+    0.617,
+    0.513,
+    0.441,
+    0.38,
+    0.324
+   ]
+  },
+  "agent@32": {
+   "agg_tok_s": 873.6,
+   "per_stream": 27.3,
+   "drafts": 4002.0,
+   "acc_rate": 0.362,
+   "AL": 3.533,
+   "per_pos": [
+    0.757,
+    0.546,
+    0.397,
+    0.284,
+    0.214,
+    0.181,
+    0.154
+   ]
+  },
+  "code@32": {
+   "agg_tok_s": 1163.7,
+   "per_stream": 36.4,
+   "drafts": 3728.0,
+   "acc_rate": 0.489,
+   "AL": 4.425,
+   "per_pos": [
+    0.836,
+    0.682,
+    0.546,
+    0.463,
+    0.36,
+    0.295,
+    0.242
+   ]
+  },
+  "prose@32": {
+   "agg_tok_s": 857.3,
+   "per_stream": 26.8,
+   "drafts": 5539.0,
+   "acc_rate": 0.281,
+   "AL": 2.964,
+   "per_pos": [
+    0.742,
+    0.496,
+    0.3,
+    0.188,
+    0.112,
+    0.071,
+    0.055
+   ]
+  },
+  "math@32": {
+   "agg_tok_s": 1397.0,
+   "per_stream": 43.7,
+   "drafts": 2741.0,
+   "acc_rate": 0.638,
+   "AL": 5.463,
+   "per_pos": [
+    0.899,
+    0.798,
+    0.717,
+    0.639,
+    0.548,
+    0.465,
+    0.397
+   ]
+  },
+  "extraction@32": {
+   "agg_tok_s": 1272.5,
+   "per_stream": 39.8,
+   "drafts": 3174.0,
+   "acc_rate": 0.558,
+   "AL": 4.906,
+   "per_pos": [
+    0.87,
+    0.736,
+    0.621,
+    0.521,
+    0.449,
+    0.379,
+    0.331
+   ]
+  }
+ }
+}

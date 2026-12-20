@@ -1,0 +1,130 @@
+{
+ "req": 2261,
+ "err": 0,
+ "timeouts": 0,
+ "tokens": 976970,
+ "loops": 22,
+ "bang": 0,
+ "vision_ok": 90,
+ "vision_req": 90,
+ "errs": [],
+ "phases": [
+  {
+   "streams": 1,
+   "secs": 112.8,
+   "req": 33,
+   "err": 0,
+   "agg_tok_s": 129.8
+  },
+  {
+   "streams": 8,
+   "secs": 116.2,
+   "req": 120,
+   "err": 0,
+   "agg_tok_s": 451.4
+  },
+  {
+   "streams": 16,
+   "secs": 119.9,
+   "req": 174,
+   "err": 0,
+   "agg_tok_s": 624.0
+  },
+  {
+   "streams": 32,
+   "secs": 121.8,
+   "req": 281,
+   "err": 0,
+   "agg_tok_s": 981.8
+  },
+  {
+   "streams": 1,
+   "secs": 111.6,
+   "req": 31,
+   "err": 0,
+   "agg_tok_s": 124.6
+  },
+  {
+   "streams": 8,
+   "secs": 116.1,
+   "req": 120,
+   "err": 0,
+   "agg_tok_s": 444.4
+  },
+  {
+   "streams": 16,
+   "secs": 118.8,
+   "req": 176,
+   "err": 0,
+   "agg_tok_s": 656.8
+  },
+  {
+   "streams": 32,
+   "secs": 119.3,
+   "req": 273,
+   "err": 0,
+   "agg_tok_s": 963.2
+  },
+  {
+   "streams": 1,
+   "secs": 113.6,
+   "req": 30,
+   "err": 0,
+   "agg_tok_s": 117.9
+  },
+  {
+   "streams": 8,
+   "secs": 115.6,
+   "req": 117,
+   "err": 0,
+   "agg_tok_s": 455.5
+  },
+  {
+   "streams": 16,
+   "secs": 117.6,
+   "req": 172,
+   "err": 0,
+   "agg_tok_s": 637.0
+  },
+  {
+   "streams": 32,
+   "secs": 121.9,
+   "req": 273,
+   "err": 0,
+   "agg_tok_s": 978.4
+  },
+  {
+   "streams": 1,
+   "secs": 111.1,
+   "req": 29,
+   "err": 0,
+   "agg_tok_s": 118.4
+  },
+  {
+   "streams": 8,
+   "secs": 115.8,
+   "req": 122,
+   "err": 0,
+   "agg_tok_s": 453.3
+  },
+  {
+   "streams": 16,
+   "secs": 119.1,
+   "req": 176,
+   "err": 0,
+   "agg_tok_s": 620.4
+  },
+  {
+   "streams": 32,
+   "secs": 60.5,
+   "req": 134,
+   "err": 0,
+   "agg_tok_s": 948.7
+  }
+ ],
+ "wall_s": 1812,
+ "vram_peak_pct": 80.98,
+ "vram_first_min_avg": 79.49,
+ "vram_last_min_avg": 80.98,
+ "vram_samples": 179
+}

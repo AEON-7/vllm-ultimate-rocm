@@ -1,0 +1,20 @@
+{
+ "8k": {
+  "prompt_tokens": 7175,
+  "completion_tokens": 256,
+  "ttft_s": 1.72,
+  "decode_tok_s": 140.5
+ },
+ "32k": {
+  "prompt_tokens": 28889,
+  "completion_tokens": 256,
+  "ttft_s": 7.19,
+  "decode_tok_s": 116.4
+ },
+ "64k": {
+  "prompt_tokens": 57841,
+  "completion_tokens": 256,
+  "ttft_s": 8.69,
+  "decode_tok_s": 115.9
+ }
+}
